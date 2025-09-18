@@ -1,0 +1,25 @@
+# Minimal config for calibration-only LSTM
+feature_fields: ["C1","C2","C3","C4"]    # from RCOU (servo outputs)
+add_deltas: true                         # append first-difference channels
+
+window_size: 128                         # timesteps per window
+batch_size: 32
+epochs: 20
+learning_rate: 0.0003
+
+mode: "classifier"                       # "classifier" or "autoencoder"
+classifier:
+  hidden: 128
+  layers: 1
+  focal_alpha: 0.25
+  focal_gamma: 2.0
+  aux_channels: 4                        # predict mean of first 4 channels
+
+ae:
+  hidden_enc: 64
+  hidden_dec: 64
+
+# Thresholding
+fp_quantile: 0.99                        # bound normal FPR on val normals
+thr_min: 0.5
+thr_max: 0.95
